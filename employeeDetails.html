@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Details Page</title>
+</head>
+<body>
+    <header>
+        <a href="companyWeb.html">Company Logo</a>
+        <nav>
+            <ul>
+                <li><a href="companyWeb.html">Home</a></li>
+                <li><a href="employee.html">Employee</a></li>
+            </ul>
+        </nav>
+        <h1>Employee Details</h1>
+
+    </header>
+    <main>
+        <section id="employeeDetail"></section>
+    </main>
+    <footer></footer>
+
+    <script>
+        // database
+        let employees = [
+            {
+                id: "1", 
+                name: "John Doe",
+                title: "Software Developer",
+                department: "IT",
+            },
+            {
+                id: "2",
+                name: "Jane Smith",
+                title: "Designer",
+                department: "Design",
+            },
+            {
+                id: "3",
+                name: "Bob Johnson",
+                title: "Project Manager",
+                department: "Management",
+            },
+
+        ]
+
+        // get the ID from the URl
+        function getParameterById(id){
+            let url = new URL(window.location.href)
+            return url.searchParams.get(id)
+        }
+        let employeeId = getParameterById('id')
+
+        // find that id from the database
+
+        let employee;
+        for(let i=0; i<employees.length; i++){
+            if(employees[i].id === employeeId){
+                employee = employees[i]
+            }
+        }
+        let employeeDetailsElement = document.getElementById('employeeDetail')
+        if(employee){
+            employeeDetailsElement.innerHTML = `
+            <h2>${employee.name}</h2>
+            <ul>
+                <li>Name: ${employee.name}</li>
+                    <li>Designation: ${employee.title}</li>
+                    <li>Department: ${employee.department}</li>
+                </ul>
+            `
+        }
+    </script>
+</body>
+</html>
