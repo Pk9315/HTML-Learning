@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Health App</title>
+</head>
+<body>
+    <header>
+        <a href="myHealth.html">MyHealth</a>
+        <nav>
+            <ul>
+                <li><a href="myHealth.html">Home</a></li>
+                <li><a href="calorie.html">Calorie</a></li>
+            </ul>
+        </nav>
+        <h1>Calorie Details</h1>
+    </header>
+    <main>
+        <section id="calorieIntakes"></section>
+    </main>
+    <footer></footer>
+    <script>
+        let caloriesIntakes = [
+            {
+                id: "1",
+                meal: "Breakfast",
+                item: "Dosa",
+                calories: "200 Cal"
+            },
+            {
+                id: "2",
+                meal: "Lunch",
+                item: "Daal Chawal",
+                calories: "250 Cal"
+            },
+            {
+                id: "3",
+                meal: "Dinner",
+                item: "panner chapati",
+                calories: "150 Cal",
+            }
+        ]
+
+        function getParameterById(id){
+            let url = new URL(window.location.href)
+            return url.searchParams.get(id)
+        }
+
+        let getCalorieIntakes = getParameterById('id')
+
+        let calorie;
+        for(let i =0; i<caloriesIntakes.length; i++){
+            if(caloriesIntakes[i].id === getCalorieIntakes){
+                calorie = caloriesIntakes[i]
+            }
+        }
+        let calorieIntakeElement = document.getElementById("calorieIntakes")
+        if(calorie){
+            calorieIntakeElement.innerHTML = `
+            <h2>${calorie.meal}</h2>
+            <ul>
+                <li>Meal: ${calorie.meal}</li>
+                <li>Item: ${calorie.item}</li>
+                <li>Calorie: ${calorie.calories}</li> 
+                </ul>
+            
+            `
+
+        }
+    </script>
+</body>
+</html>
