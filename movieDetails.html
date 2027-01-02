@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Details</title>
+</head>
+<body>
+    <header>
+        <a href="moviesWebpage.html">Movie Database</a>
+        <nav>
+            <ul>
+                <li><a href="moviesWebpage.html">Home</a></li>
+                <li><a href="movies.html">Movies</a></li>
+                <li><a href="moviesReport.html">Report</a></li>
+            </ul>
+        </nav>
+        <h1>Movies Details</h1>
+    </header>
+    <main>
+        <section id="moviesDetail"></section>
+    </main>
+    
+    <script>
+        let movies = [
+            {
+                id: "1",
+                name: "Movies 1",
+                genre: "Action",
+                details: "This is an action-packed movie",
+                releaseDate: "2027-01-01",
+                director: "John Doe",
+            },
+            {
+                id: "2",
+                name: "Movies 2",
+                genre: "Drama",
+                details: "A dramatic story unfolds in the movie",
+                releaseDate: "2023-02-20",
+                director: "jane smith",
+            },
+            {
+                id: "3",
+                name: "Movies 3",
+                genre: "Comedy",
+                details: "Get ready to laugh with this comedy",
+                releaseDate: "2023-05-20",
+                director: "Jane Walk",
+            }
+        ]
+
+        function getParameterbyId(id){
+            const url = new URL(window.location.href)
+            return url.searchParams.get(id)
+        }
+        const moviesId = getParameterbyId('id')
+
+        let movie
+        for(let i=0; i<movies.length; i++){
+            if(movies[i].id === moviesId){
+                movie = movies[i]
+            }
+        }
+        let movieDetailsElement = document.getElementById('moviesDetail')
+        if(movie){
+            movieDetailsElement.innerHTML = `
+                <h2>${movie.name}</h2>
+                <ul>
+                    <li>Genre: ${movie.genre}</li>
+                    <li>Details: ${movie.details}</li>
+                    <li>Release Date: ${movie.releaseDate}</li>
+                    <li>Director: ${movie.director}</li>
+                    </ul>
+            `
+        }
+    </script>
+    <footer>
+    <p>&copy; 2023 Company Name. All rights reserved</p>
+</footer>
+</body>
+</html>
